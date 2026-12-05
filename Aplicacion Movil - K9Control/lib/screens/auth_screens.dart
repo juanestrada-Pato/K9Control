@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import'package:flutter/material.dart';
+import '../services/k9_api.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'client_screens.dart';
@@ -99,38 +100,44 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
     setState(() => loading = true);
-    await Future.delayed(const Duration(milliseconds: 500));
-
-    // Autenticación demostrativa. Sustituir por la respuesta del backend.
-    final value = email.text.trim().toLowerCase();
-    UserRole? role;
-    if (value == 'cliente@k9control.com') role = UserRole.cliente;
-    if (value == 'especialista@k9control.com') role = UserRole.especialista;
-    if (value == 'administrador@k9control.com') role = UserRole.administrador;
-
-    setState(() => loading = false);
-    if (role == null) {
-      showK9Message(context,
-          'Cuenta de demostración no reconocida. Revisa las indicaciones de acceso.');
-      return;
+    try {
+      final usuario = await K9Api.login(email.text.trim(), password.text);
+      if (!mounted) return;
+      final roleName = (usuario['rol'] ?? '').toString().toLowerCase();
+      final roleId = int.tryParse(usuario['id_rol'].toString()) ?? 0;
+      final role = roleId == 1 || roleName == 'cliente'
+          ? UserRole.cliente
+          : roleId == 2 || roleName == 'administrador'
+              ? UserRole.administrador
+              : roleId == 3 || roleName == 'especialista'
+                  ? UserRole.especialista
+                  : null;
+      if (role == null) {
+        showK9Message(context, 'El usuario no tiene un rol válido en K9 Control.');
+        return;
+      }
+      Widget destination;
+      switch (role) {
+        case UserRole.cliente:
+          destination = const ClientDashboard();
+          break;
+        case UserRole.especialista:
+          destination = const SpecialistDashboard();
+          break;
+        case UserRole.administrador:
+          destination = const AdminDashboard();
+          break;
+      }
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => destination),
+        (route) => false,
+      );
+    } catch (e) {
+      if (mounted) showK9Message(context, e.toString().replaceFirst('Exception: ', ''));
+    } finally {
+      if (mounted) setState(() => loading = false);
     }
-    Widget destination;
-    switch (role) {
-      case UserRole.cliente:
-        destination = const ClientDashboard();
-        break;
-      case UserRole.especialista:
-        destination = const SpecialistDashboard();
-        break;
-      case UserRole.administrador:
-        destination = const AdminDashboard();
-        break;
-    }
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (_) => destination),
-      (route) => false,
-    );
   }
 
   @override

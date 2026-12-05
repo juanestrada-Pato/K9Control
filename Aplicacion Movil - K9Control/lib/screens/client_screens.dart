@@ -210,9 +210,9 @@ class PetsTab extends StatelessWidget {
                       hintText: 'Buscar por nombre'),
                 ),
                 const SizedBox(height: 18),
-                PetCard(name: 'Bruno', detail: 'Golden retriever · 3 años',
+                const PetCard(name: 'Bruno', detail: 'Golden retriever · 3 años',
                     status: 'En guardería'),
-                PetCard(name: 'Luna', detail: 'Beagle · 2 años', status: 'En casa'),
+                const PetCard(name: 'Luna', detail: 'Beagle · 2 años', status: 'En casa'),
                 const SizedBox(height: 15),
                 const K9Card(
                     child: Text(
