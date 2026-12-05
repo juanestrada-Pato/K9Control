@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 05-12-2026 a las 08:42:20
+-- Tiempo de generación: 05-12-2026 a las 09:19:48
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -213,8 +213,8 @@ CREATE TABLE `cache` (
 --
 
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('3acdc57d27497895bb33c163d8297ba0724b8b63', 'i:2;', 1796456311),
-('3acdc57d27497895bb33c163d8297ba0724b8b63:timer', 'i:1796456311;', 1796456311);
+('3acdc57d27497895bb33c163d8297ba0724b8b63', 'i:1;', 1796458609),
+('3acdc57d27497895bb33c163d8297ba0724b8b63:timer', 'i:1796458609;', 1796458609);
 
 -- --------------------------------------------------------
 
@@ -342,7 +342,8 @@ INSERT INTO `mascota` (`id_mascota`, `nombre`, `raza`, `edad`, `precauciones`, `
 (1, 'Nova', 'Husky', '1 Año', NULL, 6),
 (2, 'Max', 'Beagle', '7 Años', 'Huesos debiles', 5),
 (3, 'Snout', 'Samoyedo', '2 Años', 'Estomago sensible', 1),
-(4, 'Rocky', 'Pincher', '1 mes', 'Huesos Fragiles', 1);
+(4, 'Rocky', 'Pincher', '1 mes', 'Huesos Fragiles', 1),
+(5, 'Toby', 'Pomerania', '4 Años', 'Pata derecha delantera fracturada', 1);
 
 -- --------------------------------------------------------
 
@@ -426,7 +427,8 @@ CREATE TABLE `personal_access_tokens` (
 
 INSERT INTO `personal_access_tokens` (`id`, `tokenable_type`, `tokenable_id`, `name`, `token`, `abilities`, `last_used_at`, `expires_at`, `created_at`, `updated_at`) VALUES
 (1, 'App\\Models\\Usuario', 1, 'K9 Control Flutter', 'faab624aad56e6134426f60918e2fd1e66d56969216622bfe33b82410c6c2bcd', '[\"*\"]', NULL, NULL, '2026-12-05 12:37:32', '2026-12-05 12:37:32'),
-(2, 'App\\Models\\Usuario', 3, 'K9 Control Flutter', '50c95ab237399b29e0de21105c6d10321224b177cd72df9330777c6a6c1deeab', '[\"*\"]', NULL, NULL, '2026-12-05 12:38:29', '2026-12-05 12:38:29');
+(2, 'App\\Models\\Usuario', 3, 'K9 Control Flutter', '50c95ab237399b29e0de21105c6d10321224b177cd72df9330777c6a6c1deeab', '[\"*\"]', NULL, NULL, '2026-12-05 12:38:29', '2026-12-05 12:38:29'),
+(6, 'App\\Models\\Usuario', 4, 'K9 Control Flutter', '79246dd93a48b3740fe1e58a6e4a957f87b170c64884d62c4cf2b345eae70a8d', '[\"*\"]', '2026-12-05 13:15:50', NULL, '2026-12-05 13:15:49', '2026-12-05 13:15:50');
 
 -- --------------------------------------------------------
 
@@ -452,13 +454,13 @@ CREATE TABLE `procedimientos` (
 --
 
 INSERT INTO `procedimientos` (`id_procedimiento`, `fecha_inicio`, `fecha_fin`, `estado`, `id_servicio`, `id_mascota`, `hora_inicio`, `hora_fin`, `id_especialista`, `notas`) VALUES
-(1, '2026-10-26', '2026-10-30', 'Cancelado', 2, 1, NULL, NULL, NULL, NULL),
-(2, '2026-10-26', '2026-10-30', 'En Proceso', 1, 1, NULL, NULL, NULL, NULL),
-(3, '2026-07-13', '2026-07-17', 'Realizado', 2, 1, NULL, NULL, NULL, NULL),
-(4, '2026-11-02', '2026-11-06', 'Pendiente', 1, 3, NULL, NULL, NULL, NULL),
-(5, '2026-09-14', '2026-09-18', 'Realizado', 2, 2, NULL, NULL, NULL, NULL),
-(6, '2026-10-19', '2026-10-23', 'Cancelado', 1, 2, NULL, NULL, NULL, NULL),
-(7, '2026-11-30', '2026-11-30', 'En Proceso', 2, 4, '12:59:00', NULL, NULL, '');
+(1, '2026-10-26', '2026-10-30', 'Cancelado', 2, 1, NULL, NULL, 4, NULL),
+(2, '2026-10-26', '2026-10-30', 'En Proceso', 1, 1, NULL, NULL, 2, NULL),
+(3, '2026-07-13', '2026-07-17', 'Realizado', 2, 1, NULL, NULL, 4, NULL),
+(4, '2026-11-02', '2026-11-06', 'Pendiente', 1, 3, NULL, NULL, 2, NULL),
+(5, '2026-09-14', '2026-09-18', 'Realizado', 2, 2, NULL, NULL, 4, NULL),
+(6, '2026-10-19', '2026-10-23', 'Cancelado', 1, 2, NULL, NULL, 4, NULL),
+(7, '2026-11-30', '2026-11-30', 'En Proceso', 2, 4, '12:59:00', NULL, 2, '');
 
 --
 -- Disparadores `procedimientos`
@@ -543,7 +545,7 @@ CREATE TABLE `sessions` (
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
 ('00AmkEACGwrcbtXodX9ITZgIK9tx0xWcLLzGS07F', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiSHhVMXZGbmFYVVdxQXhiR1p0eGhERm5vY2tkamIzUzVqWU9sSGNWaCI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mjc6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC9sb2dpbiI7czo1OiJyb3V0ZSI7czo1OiJsb2dpbiI7fX0=', 1796011707),
-('B6f1tuGI9JJ5ho7Qc9VIhroZ509TUJx6teePuKw3', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiQk9pMUVNSUE0YUZaS1JVQllQMW1qRUxyOGlSc0dYN1ZyUnRxSDhPeCI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzE6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC9kYXNoYm9hcmQiO3M6NToicm91dGUiO3M6OToiZGFzaGJvYXJkIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTtzOjE3OiJwYXNzd29yZF9oYXNoX3dlYiI7czo2NDoiNmE5MThjYWMzYmNhODdmOWNiMWFkM2M3YTAxOWE2ZmUxMGJlMjY2ZWVlYjNjY2Q2YjVkYWMzMTVkMDBkYWNkNyI7fQ==', 1796455866),
+('HwT4I5AcZOeRcK25U1xVEE2r0eNQsBP9iKN2v04j', 3, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiTmVzS2tFZGdydGdyQWNaSG90M0lobkxHbzJHbkU1OFlCOHQzSm9iNCI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzY6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC9hZG1pbi9wcm9jZXNvcyI7czo1OiJyb3V0ZSI7czoxNDoiYWRtaW4ucHJvY2Vzb3MiO31zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aTozO3M6MTc6InBhc3N3b3JkX2hhc2hfd2ViIjtzOjY0OiJiZTBjNDQ0NWM0MGMxYmVhOTkzYzk2N2Y5NTY4ZTg4Mzc5ZGI2MmQyMjRiMWRmNmRiYzI1ODVkNDEzOTZkODA5Ijt9', 1796458470),
 ('L0qDTILnnYfrdDNQUbWk3jEIAeNf1uy5ITx95l6y', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiTUt5azBkcUVYdEJhc2hoSnlmTUFOMFU1R1kyU2RqMTVUSlU4QkdBTiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7czo0OiJob21lIjt9fQ==', 1796010160),
 ('vERx70vwePOKbomJuibUQ9IPDZggrq1Qw0ZAOPRk', NULL, '192.168.1.61', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoialc1b2w1S2IzRWlRSnNsQWJnSG5IUXFQeTNXYXR5RUZyUXlCOE8zYSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjQ6Imh0dHA6Ly8xOTIuMTY4LjEuMjM6ODAwMCI7czo1OiJyb3V0ZSI7czo0OiJob21lIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1796455569);
 
@@ -741,7 +743,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT de la tabla `mascota`
 --
 ALTER TABLE `mascota`
-  MODIFY `id_mascota` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id_mascota` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `migrations`
@@ -759,7 +761,7 @@ ALTER TABLE `novedades`
 -- AUTO_INCREMENT de la tabla `personal_access_tokens`
 --
 ALTER TABLE `personal_access_tokens`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `procedimientos`

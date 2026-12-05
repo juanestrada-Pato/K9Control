@@ -12,9 +12,17 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/mascotas', [K9DataController::class, 'mascotas']);
     Route::post('/mascotas', [K9DataController::class, 'crearMascota']);
+    Route::put('/mascotas/{id}', [K9DataController::class, 'actualizarMascota']);
     Route::get('/servicios', [K9DataController::class, 'servicios']);
     Route::get('/procedimientos', [K9DataController::class, 'procedimientos']);
+    Route::post('/procedimientos', [K9DataController::class, 'crearProcedimiento']);
     Route::patch('/procedimientos/{id}', [K9DataController::class, 'actualizarProcedimiento']);
     Route::get('/novedades', [K9DataController::class, 'novedades']);
+    Route::post('/novedades', [K9DataController::class, 'crearNovedad']);
     Route::get('/hospedajes', [K9DataController::class, 'hospedajes']);
+
+    // Solo administrador
+    Route::get('/usuarios', [K9DataController::class, 'usuarios']);
+    Route::get('/resumen', [K9DataController::class, 'resumen']);
+    Route::get('/reportes', [K9DataController::class, 'reportes']);
 });
