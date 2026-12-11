@@ -12,10 +12,11 @@
         @php($role = auth()->user()->rol?->nombre_rol)
         @if($role === 'Administrador')
             <a class="side-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><span class="side-icon">⌂</span>Panel principal</a>
-            <a class="side-link {{ request()->routeIs('admin.clientes') ? 'active' : '' }}" href="{{ route('admin.clientes') }}"><span class="side-icon">♙</span>Clientes</a>
-            <a class="side-link {{ request()->routeIs('admin.servicios') ? 'active' : '' }}" href="{{ route('admin.servicios') }}"><span class="side-icon">✂</span>Servicios</a>
+            <a class="side-link {{ request()->is('admin/gestion/clientes') ? 'active' : '' }}" href="{{ route('admin.clientes') }}"><span class="side-icon">♙</span>Clientes</a>
+            <a class="side-link {{ request()->is('admin/gestion/servicios') ? 'active' : '' }}" href="{{ route('admin.servicios') }}"><span class="side-icon">✂</span>Servicios</a>
             <a class="side-link {{ request()->routeIs('admin.procesos') ? 'active' : '' }}" href="{{ route('admin.procesos') }}"><span class="side-icon">⌁</span>Procesos</a>
-            <a class="side-link {{ request()->routeIs('admin.especialistas') ? 'active' : '' }}" href="{{ route('admin.especialistas') }}"><span class="side-icon">♙</span>Especialistas</a>
+            <a class="side-link {{ request()->is('admin/gestion/especialistas') ? 'active' : '' }}" href="{{ route('admin.especialistas') }}"><span class="side-icon">♙</span>Especialistas</a>
+            @foreach(\App\Support\Crud::TITULOS as $k => $t)@continue(in_array($k, ['clientes','servicios','especialistas']))<a class="side-link {{ request()->is('admin/gestion/'.$k) ? 'active' : '' }}" href="{{ route('admin.gestion', $k) }}"><span class="side-icon">▤</span>{{ $t }}</a>@endforeach
             <a class="side-link {{ request()->routeIs('admin.reportes') ? 'active' : '' }}" href="{{ route('admin.reportes') }}"><span class="side-icon">▥</span>Reportes</a>
         @elseif($role === 'Especialista')
             <a class="side-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><span class="side-icon">▦</span>Mi panel</a>

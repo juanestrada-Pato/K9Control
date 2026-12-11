@@ -20,7 +20,7 @@ class AuthController extends Controller
 
         $usuario = Usuario::with('rol')->where('correo', $data['correo'])->first();
 
-        if (!$usuario || !$usuario->password || !Hash::check($data['password'], $usuario->password)) {
+        if (!$usuario || !$usuario->password || !Hash::check($data['password'], $usuario->password) || !($usuario->activo ?? true)) {
             throw ValidationException::withMessages([
                 'correo' => ['Las credenciales ingresadas no son correctas.'],
             ]);

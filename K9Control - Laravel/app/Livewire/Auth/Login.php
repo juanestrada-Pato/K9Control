@@ -26,7 +26,7 @@ class Login extends Component
             throw ValidationException::withMessages(['correo' => 'Demasiados intentos. Intenta nuevamente en '.RateLimiter::availableIn($key).' segundos.']);
         }
 
-        if (!Auth::attempt(['correo' => $data['correo'], 'password' => $data['password']], $this->remember)) {
+        if (!Auth::attempt(['correo' => $data['correo'], 'password' => $data['password'], 'activo' => 1], $this->remember)) {
             RateLimiter::hit($key, 60);
             throw ValidationException::withMessages(['correo' => 'El correo o la contraseña no son correctos.']);
         }

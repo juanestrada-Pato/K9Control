@@ -1,4 +1,4 @@
-import'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../services/k9_api.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -12,68 +12,105 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: k9Blue,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(25),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Spacer(),
-              Container(
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                    color: Colors.white, borderRadius: BorderRadius.circular(18)),
-                child: Image.asset(
-                  'assets/images/logo_k9.png',
-                  height: 105,
-                  fit: BoxFit.contain,
-                  errorBuilder: (_, __, ___) => const Column(
-                    children: [
-                      Icon(Icons.pets, size: 75, color: k9Orange),
-                      Text('K9 CONTROL',
-                          style: TextStyle(
-                              fontSize: 27,
-                              fontWeight: FontWeight.w900,
-                              color: k9Blue)),
-                    ],
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/Background.png'),
+            fit: BoxFit.cover,
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(25),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(18),
                   ),
-                ),
-              ),
-              const SizedBox(height: 28),
-              const Text('Sistema de información para Perropolis Rey',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600)),
-              const SizedBox(height: 28),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Image.asset(
-                  'assets/images/perro_home.png',
-                  height: 220,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Container(
-                    height: 220,
-                    color: Colors.white12,
-                    child: const Center(
-                      child: Icon(Icons.pets, size: 105, color: Colors.white),
+                  child: Image.asset(
+                    'assets/images/logo_k9.png',
+                    height: 105,
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, __, ___) => const Column(
+                      children: [
+                        Icon(Icons.pets, size: 75, color: k9Orange),
+                        Text(
+                          'K9 CONTROL',
+                          style: TextStyle(
+                            fontSize: 27,
+                            fontWeight: FontWeight.w900,
+                            color: k9Blue,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-              ),
-              const Spacer(),
-              K9Button(
-                text: 'Iniciar sesión',
-                onPressed: () => Navigator.pushNamed(context, '/login'),
-              ),
-              const SizedBox(height: 18),
-              const Text('Cuidamos cada detalle de su bienestar.',
-                  style: TextStyle(color: Colors.white70)),
-              const SizedBox(height: 15),
-            ],
+                const SizedBox(height: 14),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: k9Blue,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Text(
+                    'Sistema de información para Perropolis Rey',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 8,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 28),
+                ClipRRect(
+                  child: Image.asset(
+                    'assets/images/Bienvenida.png',
+                    height: 135,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => Container(
+                      height: 220,
+                      color: Colors.white12,
+                      child: const Center(
+                        child: Icon(Icons.pets, size: 105, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
+                const Spacer(),
+                K9Button(
+                  text: 'Iniciar sesión',
+                  onPressed: () => Navigator.pushNamed(context, '/login'),
+                ),
+                const SizedBox(height: 18),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: k9Blue,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Text(
+                    'Cuidamos cada detalle de su bienestar.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 8,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 15),
+              ],
+            ),
           ),
         ),
       ),

@@ -30,10 +30,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/mis-mascotas', Mascotas::class)->name('cliente.mascotas');
     Route::get('/servicios', ClienteServicios::class)->name('cliente.servicios');
     Route::get('/estado-servicios', EstadoServicios::class)->name('cliente.estado');
-    Route::get('/admin/clientes', AdminClientes::class)->name('admin.clientes');
-    Route::get('/admin/servicios', AdminServicios::class)->name('admin.servicios');
+    Route::redirect('/admin/clientes', '/admin/gestion/clientes')->name('admin.clientes');
+    Route::redirect('/admin/servicios', '/admin/gestion/servicios')->name('admin.servicios');
+    Route::get('/admin/gestion/{entidad}', \App\Livewire\Admin\Gestion::class)->name('admin.gestion');
     Route::get('/admin/procesos', AdminProcesos::class)->name('admin.procesos');
-    Route::get('/admin/especialistas', AdminEspecialistas::class)->name('admin.especialistas');
+    Route::redirect('/admin/especialistas', '/admin/gestion/especialistas')->name('admin.especialistas');
     Route::get('/admin/reportes', AdminReportes::class)->name('admin.reportes');
     Route::get('/especialista/agenda', Agenda::class)->name('especialista.agenda');
     Route::post('/logout', function () {

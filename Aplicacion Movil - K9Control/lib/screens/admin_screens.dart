@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/k9_api.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'crud_screens.dart';
 
 class AdminDashboard extends StatefulWidget {
   const AdminDashboard({super.key});
@@ -37,40 +38,9 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
 // ---------------------------------------------------------------- Listados (carga desde la API)
 
-Future<List<String>> _listaClientes() async {
-  final datos = await K9Api.lista('usuarios?rol=1');
-  return datos.map((u) {
-    final n = (u['mascotas_count'] ?? 0) as num;
-    return '${nombreDe(u)} · $n ${n == 1 ? 'mascota' : 'mascotas'}';
-  }).toList();
-}
-
-Future<List<String>> _listaMascotas() async {
-  final datos = await K9Api.lista('mascotas');
-  return datos.map((m) => '${m['nombre']} · ${m['raza']} · ${nombreDe(m['usuario'])}').toList();
-}
-
-Future<List<String>> _listaServicios() async {
-  final datos = await K9Api.lista('servicios');
-  return datos.map((s) => '${s['nombre_servicio']}').toList();
-}
-
-Future<List<String>> _listaEspecialistas() async {
-  final datos = await K9Api.lista('usuarios?rol=3');
-  return datos.map((u) => '${nombreDe(u)} · ${u['correo'] ?? ''}').toList();
-}
-
 void _abrirListado(BuildContext context, String titulo) {
-  final cargas = <String, Future<List<String>> Function()>{
-    'Clientes': _listaClientes,
-    'Mascotas': _listaMascotas,
-    'Servicios': _listaServicios,
-    'Especialistas': _listaEspecialistas,
-  };
-  final carga = cargas[titulo];
-  if (carga == null) return;
   Navigator.push(context,
-      MaterialPageRoute(builder: (_) => AdminListScreen(title: titulo, load: carga)));
+      MaterialPageRoute(builder: (_) => CrudScreen(titulo: titulo, entidad: titulo.toLowerCase())));
 }
 
 // ---------------------------------------------------------------- Resumen
@@ -228,6 +198,10 @@ class AdminManagementTab extends StatelessWidget {
             ('Mascotas', '${r['mascotas']} fichas de cuidado'),
             ('Servicios', '${r['servicios_catalogo']} servicios en el catálogo'),
             ('Especialistas', '${r['especialistas']} profesionales en el equipo'),
+            ('Administradores', 'Cuentas con acceso total'),
+            ('Citas', 'Programar, editar y cancelar'),
+            ('Hospedajes', 'Estadías programadas'),
+            ('Novedades', 'Observaciones de las mascotas'),
           ];
           return Column(
             children: [
@@ -503,74 +477,3 @@ class ReportBar extends StatelessWidget {
       );
 }
 
-// ---------------------------------------------------------------- Listado genérico
-
-class AdminListScreen extends StatefulWidget {
-  final String title;
-  final Future<List<String>> Function() load;
-  const AdminListScreen({super.key, required this.title, required this.load});
-  @override
-  State<AdminListScreen> createState() => _AdminListScreenState();
-}
-
-class _AdminListScreenState extends State<AdminListScreen> {
-  String query = '';
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          child: Column(
-            children: [
-              K9Header(
-                  title: widget.title,
-                  subtitle: 'Información registrada',
-                  showBack: true),
-              Expanded(
-                child: K9Loader<List<String>>(
-                  load: widget.load,
-                  builder: (context, entries, reload) {
-                    final filtradas = entries
-                        .where((e) => e.toLowerCase().contains(query.toLowerCase()))
-                        .toList();
-                    return RefreshIndicator(
-                      onRefresh: reload,
-                      child: ListView(
-                        padding: const EdgeInsets.all(20),
-                        children: [
-                          TextField(
-                              onChanged: (v) => setState(() => query = v),
-                              decoration: InputDecoration(
-                                  prefixIcon: const Icon(Icons.search, color: k9Blue),
-                                  hintText: 'Buscar ${widget.title}')),
-                          const SizedBox(height: 15),
-                          if (filtradas.isEmpty)
-                            const EmptyNote('No hay registros para mostrar.'),
-                          ...filtradas.map((e) => Padding(
-                                padding: const EdgeInsets.only(bottom: 12),
-                                child: K9Card(
-                                    child: Row(
-                                  children: [
-                                    const CircleAvatar(
-                                        backgroundColor: Color(0xFFFFD0AD),
-                                        child: Icon(Icons.person, color: k9Blue)),
-                                    const SizedBox(width: 12),
-                                    Expanded(child: Text(e)),
-                                  ],
-                                )),
-                              )),
-                          const SizedBox(height: 15),
-                          K9Button(
-                              text: 'Volver a gestión',
-                              secondary: true,
-                              onPressed: () => Navigator.pop(context)),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              )
-            ],
-          ),
-        ),
-      );
-}

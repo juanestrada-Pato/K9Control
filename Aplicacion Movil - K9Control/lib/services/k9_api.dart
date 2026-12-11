@@ -86,6 +86,15 @@ class K9Api {
     return body;
   }
 
+  static Future<Map<String, dynamic>> delete(String endpoint) async {
+    final response = await http.delete(Uri.parse('$baseUrl/$endpoint'), headers: await _headers()).timeout(const Duration(seconds: 20));
+    final body = _decode(response);
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw Exception(_mensajeError(body, 'No fue posible completar la acción.'));
+    }
+    return body;
+  }
+
   static Future<void> logout() async {
     try {
       final prefs = await SharedPreferences.getInstance();

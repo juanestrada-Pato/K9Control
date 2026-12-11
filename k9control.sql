@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 05-12-2026 a las 09:19:48
+-- Tiempo de generación: 11-12-2026 a las 07:37:30
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -213,8 +213,8 @@ CREATE TABLE `cache` (
 --
 
 INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('3acdc57d27497895bb33c163d8297ba0724b8b63', 'i:1;', 1796458609),
-('3acdc57d27497895bb33c163d8297ba0724b8b63:timer', 'i:1796458609;', 1796458609);
+('3acdc57d27497895bb33c163d8297ba0724b8b63', 'i:1;', 1796968439),
+('3acdc57d27497895bb33c163d8297ba0724b8b63:timer', 'i:1796968439;', 1796968439);
 
 -- --------------------------------------------------------
 
@@ -366,7 +366,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (2, '0001_01_01_000001_create_cache_table', 1),
 (3, '0001_01_01_000002_create_jobs_table', 1),
 (4, '2026_11_29_000001_add_auth_and_schedule_fields_to_k9_tables', 1),
-(5, '2026_12_05_073656_create_personal_access_tokens_table', 2);
+(5, '2026_12_05_073656_create_personal_access_tokens_table', 2),
+(6, '2026_12_11_000001_add_activo_to_usuarios', 3);
 
 -- --------------------------------------------------------
 
@@ -388,7 +389,10 @@ CREATE TABLE `novedades` (
 
 INSERT INTO `novedades` (`id_novedad`, `tipo_novedad`, `descripcion`, `fecha`, `id_mascota`) VALUES
 (1, 'Cambio de estado', 'El servicio ´Baño´ cambio de estado de Pendiente a Cancelado.', '2026-10-23', 1),
-(2, 'Cambio de estado', 'El servicio ´Baño´ cambio de estado de Pendiente a En Proceso.', '2026-11-29', 4);
+(2, 'Cambio de estado', 'El servicio ´Baño´ cambio de estado de Pendiente a En Proceso.', '2026-11-29', 4),
+(3, 'Cambio de estado', 'El servicio ´Baño´ cambio de estado de Pendiente a En Proceso.', '2026-12-11', 4),
+(4, 'Cambio de estado', 'El servicio ´Baño´ cambio de estado de Pendiente a Cancelado.', '2026-12-11', 4),
+(5, 'Cambio de estado', 'El servicio ´Baño´ cambio de estado de En Proceso a Realizado.', '2026-12-11', 4);
 
 -- --------------------------------------------------------
 
@@ -428,7 +432,8 @@ CREATE TABLE `personal_access_tokens` (
 INSERT INTO `personal_access_tokens` (`id`, `tokenable_type`, `tokenable_id`, `name`, `token`, `abilities`, `last_used_at`, `expires_at`, `created_at`, `updated_at`) VALUES
 (1, 'App\\Models\\Usuario', 1, 'K9 Control Flutter', 'faab624aad56e6134426f60918e2fd1e66d56969216622bfe33b82410c6c2bcd', '[\"*\"]', NULL, NULL, '2026-12-05 12:37:32', '2026-12-05 12:37:32'),
 (2, 'App\\Models\\Usuario', 3, 'K9 Control Flutter', '50c95ab237399b29e0de21105c6d10321224b177cd72df9330777c6a6c1deeab', '[\"*\"]', NULL, NULL, '2026-12-05 12:38:29', '2026-12-05 12:38:29'),
-(6, 'App\\Models\\Usuario', 4, 'K9 Control Flutter', '79246dd93a48b3740fe1e58a6e4a957f87b170c64884d62c4cf2b345eae70a8d', '[\"*\"]', '2026-12-05 13:15:50', NULL, '2026-12-05 13:15:49', '2026-12-05 13:15:50');
+(7, 'App\\Models\\Usuario', 3, 'K9 Control Flutter', '7c9b91ba83e8b464ecc03f0211e1f8702e2f324b82e5cb02ae27643a7c60ae33', '[\"*\"]', '2026-12-11 10:48:38', NULL, '2026-12-11 10:41:38', '2026-12-11 10:48:38'),
+(8, 'App\\Models\\Usuario', 3, 'K9 Control Flutter', '3b840b37f012c76a28da2bfa5c4707da9ca93f407d568447b02d04b5c5c41857', '[\"*\"]', '2026-12-11 10:53:06', NULL, '2026-12-11 10:52:59', '2026-12-11 10:53:06');
 
 -- --------------------------------------------------------
 
@@ -460,7 +465,9 @@ INSERT INTO `procedimientos` (`id_procedimiento`, `fecha_inicio`, `fecha_fin`, `
 (4, '2026-11-02', '2026-11-06', 'Pendiente', 1, 3, NULL, NULL, 2, NULL),
 (5, '2026-09-14', '2026-09-18', 'Realizado', 2, 2, NULL, NULL, 4, NULL),
 (6, '2026-10-19', '2026-10-23', 'Cancelado', 1, 2, NULL, NULL, 4, NULL),
-(7, '2026-11-30', '2026-11-30', 'En Proceso', 2, 4, '12:59:00', NULL, 2, '');
+(7, '2026-11-30', '2026-11-30', 'En Proceso', 2, 4, '12:59:00', NULL, 2, ''),
+(8, '2026-12-11', '2026-12-11', 'Realizado', 2, 4, '08:00:00', NULL, 2, 'Cuidado con herida en la pata derecha delantera'),
+(9, '2026-12-11', '2026-12-11', 'Cancelado', 2, 4, '08:00:00', NULL, NULL, '');
 
 --
 -- Disparadores `procedimientos`
@@ -547,6 +554,8 @@ INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, 
 ('00AmkEACGwrcbtXodX9ITZgIK9tx0xWcLLzGS07F', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiSHhVMXZGbmFYVVdxQXhiR1p0eGhERm5vY2tkamIzUzVqWU9sSGNWaCI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mjc6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC9sb2dpbiI7czo1OiJyb3V0ZSI7czo1OiJsb2dpbiI7fX0=', 1796011707),
 ('HwT4I5AcZOeRcK25U1xVEE2r0eNQsBP9iKN2v04j', 3, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiTmVzS2tFZGdydGdyQWNaSG90M0lobkxHbzJHbkU1OFlCOHQzSm9iNCI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzY6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC9hZG1pbi9wcm9jZXNvcyI7czo1OiJyb3V0ZSI7czoxNDoiYWRtaW4ucHJvY2Vzb3MiO31zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aTozO3M6MTc6InBhc3N3b3JkX2hhc2hfd2ViIjtzOjY0OiJiZTBjNDQ0NWM0MGMxYmVhOTkzYzk2N2Y5NTY4ZTg4Mzc5ZGI2MmQyMjRiMWRmNmRiYzI1ODVkNDEzOTZkODA5Ijt9', 1796458470),
 ('L0qDTILnnYfrdDNQUbWk3jEIAeNf1uy5ITx95l6y', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiTUt5azBkcUVYdEJhc2hoSnlmTUFOMFU1R1kyU2RqMTVUSlU4QkdBTiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7czo0OiJob21lIjt9fQ==', 1796010160),
+('Roq7LDFzJZ4DPV1HSkuQuCf8dzKFgzvMWOMSVVLf', 3, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiM1I1ajJJek1lSVJza1RkekRmRGIwdEVoaDVrazdUN3JMTnhkZ1d6ZCI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzY6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC9hZG1pbi9yZXBvcnRlcyI7czo1OiJyb3V0ZSI7czoxNDoiYWRtaW4ucmVwb3J0ZXMiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aTozO3M6MTc6InBhc3N3b3JkX2hhc2hfd2ViIjtzOjY0OiJiZTBjNDQ0NWM0MGMxYmVhOTkzYzk2N2Y5NTY4ZTg4Mzc5ZGI2MmQyMjRiMWRmNmRiYzI1ODVkNDEzOTZkODA5Ijt9', 1796541834),
+('utiAZWBslzJx7JqYtx2ENk1OgyGyO9DCqDImO4Nm', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiSzJ5THhDdjh1cXV6UnYwQkdyMWlJTlVwa1JiQVJWRnpoYXI3VHFDbSI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCI7czo1OiJyb3V0ZSI7czo0OiJob21lIjt9fQ==', 1796968527),
 ('vERx70vwePOKbomJuibUQ9IPDZggrq1Qw0ZAOPRk', NULL, '192.168.1.61', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoialc1b2w1S2IzRWlRSnNsQWJnSG5IUXFQeTNXYXR5RUZyUXlCOE8zYSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjQ6Imh0dHA6Ly8xOTIuMTY4LjEuMjM6ODAwMCI7czo1OiJyb3V0ZSI7czo0OiJob21lIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1796455569);
 
 -- --------------------------------------------------------
@@ -581,20 +590,21 @@ CREATE TABLE `usuarios` (
   `telefono` bigint(11) NOT NULL,
   `id_rol` int(11) NOT NULL,
   `password` varchar(255) DEFAULT NULL,
-  `remember_token` varchar(100) DEFAULT NULL
+  `remember_token` varchar(100) DEFAULT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `usuarios`
 --
 
-INSERT INTO `usuarios` (`id_usuarios`, `nombre`, `apellidos`, `correo`, `direccion`, `telefono`, `id_rol`, `password`, `remember_token`) VALUES
-(1, 'Danna', 'Bedoya', 'danna.bedoya@gmail.com', 'Calle1d53', 3120257896, 1, '$2y$12$biwsNQQqMdMgJJiRFl928eUmHffzLCVHtH8WCyznqPSiUDQbN6Pi6', NULL),
-(2, 'Andres', 'Zapata', 'andres.zapata@gmail.com', 'Cra 52 #46', 3261548959, 3, '$2y$12$LGqS.Q4FavkgxoAvLV1sueiYk763tbwUWdE1op.q1ToV/FUG1bQte', NULL),
-(3, 'David', 'Florez', 'admin@k9control.com', 'Cra 12 D 45', 3054642828, 2, '$2y$12$MMKoH.vWkmY.yjYpNYB2Vus5XQ0/mlXDs0u2f6NzPaTRuy.chf9ha', NULL),
-(4, 'Angeline', 'Correa', 'angeline.correa@gmail.com', 'Transversal 57 norte', 3251688526, 3, '$2y$12$KU.hLPSZT3O5/iz158jVd.GzpzJpSsAdewmnOq9OYlZ8KwUrb8Sfi', NULL),
-(5, 'Andres', 'Roa', 'andres.roa@gmail.com', 'Calle 5 d # 56 este', 3692541857, 1, '$2y$12$pND9hnnl5ddM2N8HyVoE8eL0qr6HnSa6WgJeqRunfqSmEFwIe23nK', NULL),
-(6, 'Sandra ', 'Prado', 'sandra.prado@gmail.com', 'Cll 1 c #4 ', 3125478393, 1, '$2y$12$LaD9y2mv.Mtu7W2ScJ0.CeYuVh7InKUtlapxs7FuaQnahRQRzyfO2', NULL);
+INSERT INTO `usuarios` (`id_usuarios`, `nombre`, `apellidos`, `correo`, `direccion`, `telefono`, `id_rol`, `password`, `remember_token`, `activo`) VALUES
+(1, 'Danna', 'Bedoya', 'danna.bedoya@gmail.com', 'Calle1d53', 3120257896, 1, '$2y$12$biwsNQQqMdMgJJiRFl928eUmHffzLCVHtH8WCyznqPSiUDQbN6Pi6', NULL, 1),
+(2, 'Andres', 'Zapata', 'andres.zapata@gmail.com', 'Cra 52 #46', 3261548959, 3, '$2y$12$LGqS.Q4FavkgxoAvLV1sueiYk763tbwUWdE1op.q1ToV/FUG1bQte', NULL, 1),
+(3, 'David', 'Florez', 'admin@k9control.com', 'Cra 12 D 45', 3054642828, 2, '$2y$12$MMKoH.vWkmY.yjYpNYB2Vus5XQ0/mlXDs0u2f6NzPaTRuy.chf9ha', NULL, 1),
+(4, 'Angeline', 'Correa', 'angeline.correa@gmail.com', 'Transversal 57 norte', 3251688526, 3, '$2y$12$KU.hLPSZT3O5/iz158jVd.GzpzJpSsAdewmnOq9OYlZ8KwUrb8Sfi', NULL, 1),
+(5, 'Andres', 'Roa', 'andres.roa@gmail.com', 'Calle 5 d # 56 este', 3692541857, 1, '$2y$12$pND9hnnl5ddM2N8HyVoE8eL0qr6HnSa6WgJeqRunfqSmEFwIe23nK', NULL, 1),
+(6, 'Sandra ', 'Prado', 'sandra.prado@gmail.com', 'Cll 1 c #4 ', 3125478393, 1, '$2y$12$LaD9y2mv.Mtu7W2ScJ0.CeYuVh7InKUtlapxs7FuaQnahRQRzyfO2', NULL, 1);
 
 --
 -- Índices para tablas volcadas
@@ -749,25 +759,25 @@ ALTER TABLE `mascota`
 -- AUTO_INCREMENT de la tabla `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `novedades`
 --
 ALTER TABLE `novedades`
-  MODIFY `id_novedad` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_novedad` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `personal_access_tokens`
 --
 ALTER TABLE `personal_access_tokens`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de la tabla `procedimientos`
 --
 ALTER TABLE `procedimientos`
-  MODIFY `id_procedimiento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id_procedimiento` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de la tabla `rol`

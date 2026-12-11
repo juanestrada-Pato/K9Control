@@ -21,6 +21,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/novedades', [K9DataController::class, 'crearNovedad']);
     Route::get('/hospedajes', [K9DataController::class, 'hospedajes']);
 
+    Route::get('/admin/{entidad}', [\App\Http\Controllers\Api\AdminController::class, 'index']);
+    Route::post('/admin/{entidad}', [\App\Http\Controllers\Api\AdminController::class, 'store']);
+    Route::put('/admin/{entidad}/{id}', [\App\Http\Controllers\Api\AdminController::class, 'update']);
+    Route::delete('/admin/{entidad}/{id}', [\App\Http\Controllers\Api\AdminController::class, 'destroy']);
+
     // Solo administrador
     Route::get('/usuarios', [K9DataController::class, 'usuarios']);
     Route::get('/resumen', [K9DataController::class, 'resumen']);
